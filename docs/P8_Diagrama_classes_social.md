@@ -1,6 +1,6 @@
 # Pregunta 8. Diagrama de classes del domini: xarxa social
 
-![Diagrama de classes: xarxa social](img/P8_classes_social.png)
+![Diagrama de classes: xarxa social](../img/P8_classes_social.png)
 
 ## Claus
 

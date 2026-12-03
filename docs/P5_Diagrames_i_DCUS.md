@@ -2,7 +2,7 @@
 
 ## CU01. Completar el registre mèdic
 
-![Diagrama de casos d'ús CU01](img/CU01_casos_us.png)
+![Diagrama de casos d'ús CU01](../img/CU01_casos_us.png)
 
 | Camp | Descripció |
 |---|---|
@@ -38,7 +38,7 @@
 
 ## CU02. Fer una videoconferència
 
-![Diagrama de casos d'ús CU02](img/CU02_casos_us.png)
+![Diagrama de casos d'ús CU02](../img/CU02_casos_us.png)
 
 | Camp | Descripció |
 |---|---|
@@ -64,7 +64,7 @@
 
 ## CU05. Gestionar el consentiment de monitoratge
 
-![Diagrama de casos d'ús CU05](img/CU05_casos_us.png)
+![Diagrama de casos d'ús CU05](../img/CU05_casos_us.png)
 
 | Camp | Descripció |
 |---|---|
@@ -88,7 +88,7 @@
 
 ## CU11. Atendre una alerta de salut
 
-![Diagrama de casos d'ús CU11](img/CU11_casos_us.png)
+![Diagrama de casos d'ús CU11](../img/CU11_casos_us.png)
 
 | Camp | Descripció |
 |---|---|
