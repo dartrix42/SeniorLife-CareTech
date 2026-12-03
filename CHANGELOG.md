@@ -6,7 +6,8 @@ Registre oficial de les revisions realitzades sobre la documentació del project
 |---|---|---|---|
 | `v0.1` | 03/12/2026 | David Cabello | Creació de l'empresa *CareTech Solutions*, definició de rols i enviament del *commitment* al client. |
 | `v0.2` | 03/12/2026 | David Cabello | Redacció inicial de Requisits No Funcionals, Històries d'Usuari, Conflictes i Dependències (Preguntes 1–3). |
-| `v0.3` | 03/12/2026 | David Gómez | Definició dels 12 casos d'ús, diagrames i especificacions DCU (Preguntes 4–5). |
+| `v0.3` | 03/12/2026 | David Gómez | Definició dels casos d'ús, diagrames i especificacions DCU (Preguntes 4–5). |
 | `v0.4` | 03/12/2026 | David Gómez | Elaboració dels diagrames d'activitat i diagrames de seqüència (Preguntes 6–7). |
-| `v0.5` | 03/12/2026 | Joel León | Modelatge del domini UML: Xarxes socials, Personal sanitari, IoT i Alertes (Preguntes 8–9). |
-| `v1.0` | 04/12/2026 | Equip Complet (QA: Joel León) | Revisió de consistència, unificació de formats i tancament oficial del **Sprint 1 (Deadline 1)**. |
+| `v0.5` | 03/12/2026 | Joel León | Modelatge del domini UML: xarxa social i personal sanitari (Pregunta 8). |
+| `v0.6` | 04/12/2026 | Joel León | Modelatge del domini UML: IoT, constants vitals i alertes, amb claus i restriccions (Pregunta 9). |
+| `v1.0` | 04/12/2026 | Joel León (QA) | Correcció dels enllaços de l'índex del README i tancament del **Sprint 1 (Deadline 1)**. |
