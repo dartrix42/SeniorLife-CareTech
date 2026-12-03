@@ -21,8 +21,13 @@ Treballem en Sprints setmanals sota metodologia **Scrum** amb seguiment a travé
 - **18 de desembre 2026 (Sprint 2 - Deadline 2 & Demo):** refinament tècnic, prototipatge visual (*wireframes*) i demo funcional de l'arquitectura.
 
 ## Índex de la documentació
-- [Control de Versions (`CHANGELOG.md`)](./CHANGELOG.md): historial detallat de revisions per data i autor.
-- [01. Anàlisi de Requisits](./docs/01-requisits.md): requisits no funcionals, històries d'usuari, conflictes i dependències (Preguntes 1–3).
-- [02. Casos d'Ús](./docs/02-casos-us.md): llistat complet d'actors/casos d'ús, diagrames i descripcions detallades DCU (Preguntes 4–5).
-- [03. Diagrames de Comportament](./docs/03-comportament.md): diagrames d'activitat i de seqüència (Preguntes 6–7).
-- [04. Model del Domini](./docs/04-domini.md): diagrames de classes UML, claus i restriccions d'integritat (Preguntes 8–9).
+- [Control de Versions (`CHANGELOG.md`)](./CHANGELOG.md): historial de revisions per data i autor.
+- [P1. Requisits no funcionals](./docs/P1_Requisits_no_funcionals.md)
+- [P2. Requisits funcionals (històries d'usuari)](./docs/P2_Requisits_funcionals.md)
+- [P3. Conflictes i dependències](./docs/P3_Conflictes_i_dependencies.md)
+- [P4. Llista de casos d'ús](./docs/P4_Llista_casos_us.md)
+- [P5. Diagrames de casos d'ús i DCUS](./docs/P5_Diagrames_i_DCUS.md)
+- [P6. Diagrames d'activitat](./docs/P6_Diagrames_activitat.md)
+- [P7. Diagrames de seqüència](./docs/P7_Diagrames_sequencia.md)
+- [P8. Diagrama de classes: xarxa social](./docs/P8_Diagrama_classes_social.md)
+- [P9. Diagrama de classes: salut](./docs/P9_Diagrama_classes_salut.md)
