@@ -11,3 +11,4 @@ Registre oficial de les revisions realitzades sobre la documentació del project
 | `v0.5` | 03/12/2026 | Joel León | Modelatge del domini UML: xarxa social i personal sanitari (Pregunta 8). |
 | `v0.6` | 04/12/2026 | Joel León | Modelatge del domini UML: IoT, constants vitals i alertes, amb claus i restriccions (Pregunta 9). |
 | `v1.0` | 04/12/2026 | Joel León (QA) | Correcció dels enllaços de l'índex del README i tancament del **Sprint 1 (Deadline 1)**. |
+| `v1.1` | 04/12/2026 | Joel León (QA) | Revisió de consistència: alerta configurada vs. activada (P9, CU11), notació UML a P8 (derivat, enumeracions, prescripció), actor iniciador de CU11 (P4), RNF03 (P1), carrils dels diagrames d'activitat (CU01, CU11). Fonts PlantUML a `img/src/`. |
