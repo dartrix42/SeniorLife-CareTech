@@ -12,7 +12,6 @@
 | CentreSanitari | nom |
 | Medicament | nom |
 | Visita | (Usuari, PersonalSanitari, data) |
-| Prescripcio | (Visita, Medicament) |
 
 ## Restriccions d'integritat textuals
 
@@ -22,10 +21,12 @@
 4. La generalització de `Persona` és {disjoint, complete}. La de `PersonalSanitari` també.
 5. En una `Data`, el dia ha de ser vàlid per al mes i l'any.
 6. La data d'una visita no pot ser anterior a la data de registre de l'usuari.
+7. Un usuari no pot tenir dues visites el mateix dia amb el mateix professional sanitari (conseqüència de la clau de `Visita`).
 
 ## Supòsits
 
 - `Usuari` (compte de SeniorLife) i `Persona` (contacte d'una xarxa) es modelen per separat, ja que l'enunciat els identifica de manera diferent.
 - Cada persona té un únic rol. El grau de parentiu s'interpreta respecte d'un sol usuari.
-- "Tipus de visita" s'interpreta com la modalitat presencial o virtual.
+- "Tipus de visita" i "presencial o virtual" es modelen com dos atributs diferents (`tipus` i `modalitat`), per cobrir les dues lectures de l'enunciat.
+- La prescripció es modela com una associació `prescriu` entre `Visita` i `Medicament`, ja que no té atributs propis.
 - Del medicament només es modela el nom.
