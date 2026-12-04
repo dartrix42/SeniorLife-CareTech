@@ -14,6 +14,6 @@
 
 | Requisit | RNF03. Compatibilitat multiplataforma |
 |---|---|
-| Descripció | La persona gran ha de poder utilitzar l'aplicació en una tauleta Android, i la resta d'usuaris en telèfons iOS i Android. Cal valorar l'ampliació a PC i Mac que demana Antonio. |
+| Descripció | L'aplicació de la persona gran ha de funcionar en tauletes Android, i la dels altres usuaris (familiars, voluntaris i personal mèdic) en telèfons iOS i Android. L'ús des de PC i Mac que demana Antonio entra en conflicte amb aquest requisit (vegeu la Pregunta 3a). |
 | Tipus | Producte: portabilitat |
 | Stakeholders | Alejandra, Antonio (familiar), persones grans, familiars, voluntaris, personal mèdic |
