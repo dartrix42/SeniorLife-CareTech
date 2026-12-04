@@ -12,6 +12,8 @@
 | CU08 | Consultar les dades de salut d'un familiar | Familiar |
 | CU09 | Modificar la posologia | Personal mèdic |
 | CU10 | Configurar les alertes de monitoratge | Personal mèdic |
-| CU11 | Atendre una alerta de salut | Personal mèdic |
+| CU11 | Atendre una alerta de salut | Dispositiu wearable |
 | CU12 | Proposar una activitat de grup | Voluntari |
 | CU13 | Consultar les estadístiques d'ús | Director financer |
+
+**Nota:** CU11 l'inicia el dispositiu wearable en enviar una mesura fora del llindar, però el seu actor principal (qui té l'objectiu) és el personal mèdic, tal com indica la DCUS de la Pregunta 5.
