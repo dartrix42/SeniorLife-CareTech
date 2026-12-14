@@ -1,0 +1,82 @@
+@startuml P9_classes_salut
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+
+enum Risc {
+  Alt
+  Mitja
+  Baix
+}
+
+' Classes reutilitzades de la pregunta 8 (sense detall)
+class Usuari {
+  codiHistoriaClinica : String [0..1] {unique}
+}
+class Persona
+class PersonalSanitari
+
+class ConstantVital {
+  nom : String {id}
+}
+
+class DispositiuIoT {
+  numSerie : String {id}
+  nom : String
+  potencia : Real
+  frequenciaMostreig : Real
+}
+
+class Mesura {
+  dataHora : DateTime
+}
+
+class ValorMesura {
+  nom : String
+  valor : Real
+  unitats : String
+}
+
+class Llindar {
+  nom : String
+  nivellMinim : Real
+  nivellMaxim : Real
+  unitats : String
+}
+
+abstract class Alerta {
+  nivellRisc : Risc
+  telefonContacte : String
+}
+
+class AlertaUrgencies {
+  necessitaAmbulancia : Boolean
+}
+
+class AlertaMedica {
+  clauAccesTemporal : String {unique}
+  iniciValidesa : DateTime
+  /fiValidesa : DateTime
+  missatgeDescriptiu : String
+}
+
+class AlertaCuidador {
+  missatgeInstruccions : String
+}
+
+Usuari "1" -- "*" DispositiuIoT : té >
+DispositiuIoT "*" -- "1..*" ConstantVital : monitoritza >
+Mesura "*" -- "1" DispositiuIoT : l'ha près >
+Mesura "*" -- "1" ConstantVital : mesura >
+Mesura "1" *-- "1..*" ValorMesura
+ConstantVital "1" -- "*" Llindar : té >
+Alerta "*" -- "1" Llindar : supera >
+Alerta "0..*" -- "1" Mesura : origina <
+
+Alerta <|-- AlertaUrgencies : {disjoint, complete}
+Alerta <|-- AlertaMedica
+Alerta <|-- AlertaCuidador
+
+AlertaMedica "*" -- "1" PersonalSanitari : destinatari >
+AlertaCuidador "*" -- "1" Persona : cuidador >
+@enduml

@@ -1,0 +1,39 @@
+@startuml CU02_casos_us
+left to right direction
+skinparam shadowing false
+
+actor "Persona gran" as PG
+actor "Contacte" as CON
+actor "Familiar" as FAM
+actor "Amic" as AMI
+actor "Voluntari" as VOL
+actor "Servei de\nvideoconferència" as SV
+
+CON <|-- FAM
+CON <|-- AMI
+CON <|-- VOL
+
+rectangle "SeniorLife" {
+  usecase "Fer una\nvideoconferència\n--\nPunts d'extensió:\ncontacte no disponible,\nconnexió deficient" as CU02
+  usecase "Seleccionar un\ncontacte" as UC1
+  usecase "Enviar un missatge\nde veu (CU03)" as UC2
+  usecase "Continuar només\namb àudio" as UC3
+}
+
+PG -- CU02
+CON -- CU02
+SV -- CU02
+
+CU02 ..> UC1 : <<include>>
+UC2 ..> CU02 : <<extend>>
+UC3 ..> CU02 : <<extend>>
+
+note bottom of UC2
+  Punt d'extensió: contacte no disponible
+  Condició: el contacte no respon o rebutja
+end note
+note bottom of UC3
+  Punt d'extensió: connexió deficient
+  Condició: la connexió és deficient
+end note
+@enduml

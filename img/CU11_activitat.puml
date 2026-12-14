@@ -1,0 +1,43 @@
+@startuml CU11_activitat
+skinparam shadowing false
+|Dispositiu wearable|
+|Sistema|
+|Personal mèdic|
+
+|Dispositiu wearable|
+start
+:Enviar una mesura;
+|Sistema|
+:Comparar la mesura amb els llindars;
+if (La mesura surt del llindar?) then ([no])
+  stop
+else ([sí])
+endif
+:Generar l'alerta;
+if (L'alerta és crítica?) then ([sí])
+  :Avisar els serveis d'emergència;
+else ([no])
+endif
+fork
+  :Avisar els familiars;
+fork again
+  repeat
+    :Avisar un professional mèdic;
+  repeat while (Sense resposta en el temps establert?) is ([sí]) not ([no])
+end fork
+
+|Personal mèdic|
+:Obrir l'alerta;
+|Sistema|
+:Mostrar la mesura i les dades autoritzades;
+|Personal mèdic|
+:Contactar amb la persona gran;
+if (La persona gran respon?) then ([sí])
+  :Valorar la situació;
+else ([no])
+  :Contactar amb el cuidador\no amb emergències;
+endif
+:Registrar l'actuació;
+:Tancar l'alerta;
+stop
+@enduml

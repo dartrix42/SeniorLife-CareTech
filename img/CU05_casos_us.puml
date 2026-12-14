@@ -1,0 +1,27 @@
+@startuml CU05_casos_us
+left to right direction
+skinparam shadowing false
+
+actor "Persona gran" as PG
+actor "Personal mèdic" as PM
+actor "Familiar" as FAM
+
+rectangle "SeniorLife" {
+  usecase "Gestionar el consentiment\nde monitoratge" as CU05
+  usecase "Activar un seguiment" as UC1
+  usecase "Desactivar un seguiment" as UC2
+  usecase "Consultar qui em\nmonitoritza" as UC3
+  usecase "Confirmar el canvi" as UC4
+  usecase "Notificar el canvi\nals afectats" as UC5
+}
+
+PG -- CU05
+PM -- UC5
+FAM -- UC5
+
+UC1 --|> CU05
+UC2 --|> CU05
+CU05 ..> UC3 : <<include>>
+CU05 ..> UC4 : <<include>>
+CU05 ..> UC5 : <<include>>
+@enduml

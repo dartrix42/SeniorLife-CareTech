@@ -1,0 +1,33 @@
+@startuml CU11_casos_us
+left to right direction
+skinparam shadowing false
+
+actor "Personal mèdic" as PM
+actor "Persona gran" as PG
+actor "Familiar" as FAM
+actor "Serveis d'emergència" as SE
+
+rectangle "SeniorLife" {
+  usecase "Atendre una\nalerta de salut\n--\nPunts d'extensió:\nalerta crítica" as CU11
+  usecase "Consultar la mesura i\nles dades autoritzades" as UC1
+  usecase "Contactar amb la\npersona gran" as UC2
+  usecase "Registrar l'actuació\ni tancar l'alerta" as UC3
+  usecase "Avisar els serveis\nd'emergència" as UC4
+}
+
+PM -- CU11
+FAM -- CU11
+PG -- UC2
+SE -- UC4
+
+CU11 ..> UC1 : <<include>>
+CU11 ..> UC2 : <<include>>
+CU11 ..> UC3 : <<include>>
+UC4 ..> CU11 : <<extend>>
+
+note bottom of UC4
+  Punt d'extensió: alerta crítica
+  Condició: l'alerta és crítica o la
+  persona gran no respon
+end note
+@enduml

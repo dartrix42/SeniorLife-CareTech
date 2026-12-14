@@ -1,0 +1,36 @@
+@startuml CU01_casos_us
+left to right direction
+skinparam shadowing false
+skinparam usecase {
+  BackgroundColor White
+}
+
+actor "Persona gran" as PG
+actor "Familiar" as FAM
+actor "Personal mèdic" as PM
+actor "Servei de\nvideoconferència" as SV
+
+rectangle "SeniorLife" {
+  usecase "Completar el\nregistre mèdic\n--\nPunts d'extensió:\nrevisió mèdica" as CU01
+  usecase "Donar el\nconsentiment" as UC1
+  usecase "Concertar la\nvideoconferència" as UC2
+  usecase "Configurar les alertes\nde monitoratge" as UC3
+  usecase "Modificar la\nposologia" as UC4
+}
+
+PG -- CU01
+FAM -- CU01
+PM -- CU01
+PM -- UC3
+SV -- UC2
+
+CU01 ..> UC1 : <<include>>
+CU01 ..> UC2 : <<include>>
+CU01 ..> UC3 : <<include>>
+UC4 ..> CU01 : <<extend>>
+
+note bottom of UC4
+  Punt d'extensió: revisió mèdica
+  Condició: cal canviar la posologia
+end note
+@enduml

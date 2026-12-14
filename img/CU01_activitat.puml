@@ -1,0 +1,66 @@
+@startuml CU01_activitat
+skinparam shadowing false
+|Persona gran|
+|Sistema|
+|Personal mèdic|
+
+|Persona gran|
+start
+:Sol·licitar l'activació\nde la secció mèdica;
+|Sistema|
+:Informar del tractament de les dades\ni demanar el consentiment;
+|Persona gran|
+if (Dona el consentiment?) then ([no])
+  |Sistema|
+  :No activar la secció mèdica;
+  stop
+else ([sí])
+endif
+
+repeat
+  |Persona gran|
+  :Omplir el formulari mèdic;
+  :Introduir la medicació actual;
+  |Sistema|
+  :Validar els camps obligatoris;
+repeat while (Falten camps obligatoris?) is ([sí]) not ([no])
+
+repeat
+  |Sistema|
+  :Mostrar les dates disponibles;
+  |Persona gran|
+  :Triar una data;
+  |Sistema|
+  :Confirmar la cita;
+  |Personal mèdic|
+  :Fer la videoconferència\namb la persona gran;
+  if (Videoconferència realitzada?) then ([sí])
+    :Revisar i validar el formulari\ni la medicació;
+    if (Cal canviar la posologia?) then ([sí])
+      :Modificar la posologia;
+      |Sistema|
+      :Validar les alertes de medicació;
+      |Personal mèdic|
+    else ([no])
+    endif
+    :Configurar paràmetres, llindars\ni persones a avisar;
+    :Revisar el resum del perfil;
+    if (Calen més proves o informació?) then ([sí])
+      :Deixar el perfil pendent\ni demanar una nova cita;
+    else ([no])
+      :Validar el perfil;
+    endif
+  else ([no])
+    :Deixar el perfil pendent\ni demanar una nova cita;
+  endif
+repeat while (Perfil pendent d'una nova cita?) is ([sí]) not ([no])
+
+|Sistema|
+:Donar d'alta el perfil mèdic;
+fork
+  :Activar les alertes de monitoratge;
+fork again
+  :Notificar l'alta a la persona gran;
+end fork
+stop
+@enduml

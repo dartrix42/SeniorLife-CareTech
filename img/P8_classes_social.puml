@@ -1,0 +1,114 @@
+@startuml P8_classes_social
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+
+class Data <<datatype>> {
+  dia : Integer
+  mes : Mes
+  any : Integer
+  zonaHoraria : String
+}
+
+enum Mes {
+  Jan
+  Feb
+  Mar
+  Apr
+  May
+  Jun
+  Jul
+  Aug
+  Sep
+  Oct
+  Nov
+  Dec
+}
+
+enum Modalitat {
+  Presencial
+  Virtual
+}
+
+enum Genere {
+  Home
+  Dona
+  Altre
+}
+
+class Usuari {
+  identificador : String {id}
+  dataRegistre : Data
+}
+
+class XarxaSocial {
+  numId : Integer {id}
+  titol : String
+  dataCreacio : Data
+  /nombrePersones : Integer
+}
+
+abstract class Persona {
+  nom : String
+  dni : String {id}
+  telefons : String [0..*]
+}
+
+class Familiar {
+  parentiu : String
+  genere : Genere
+  adreca : String
+  dataNaixement : Data
+}
+
+class Amic {
+  adreca : String
+  genere : Genere
+  dataNaixement : Data
+  hobbies : String [0..*]
+}
+
+abstract class PersonalSanitari {
+}
+
+class Metge {
+  numCollegiat : String {unique}
+  especialitat : String [0..1]
+}
+
+class Infermer {
+  assistenciaDomicili : Boolean
+}
+
+class CentreSanitari {
+  nom : String {id}
+}
+
+class Visita {
+  data : Data
+  modalitat : Modalitat
+}
+
+class Medicament {
+  nom : String {id}
+}
+
+Usuari "1..*" -- "1..*" XarxaSocial : pertany >
+XarxaSocial "1..*" -- "2..*" Persona : està formada per >
+
+Persona <|-- Familiar : {disjoint, complete}
+Persona <|-- Amic
+Persona <|-- PersonalSanitari
+PersonalSanitari <|-- Metge : {disjoint, complete}
+PersonalSanitari <|-- Infermer
+
+PersonalSanitari "*" -- "1" CentreSanitari : referència >
+
+Usuari "1" -- "*" Visita : fa >
+PersonalSanitari "1" -- "*" Visita : atén >
+Visita "*" -- "*" Medicament : prescriu >
+
+note bottom of PersonalSanitari
+  {telefons.size() >= 1}
+end note
+@enduml

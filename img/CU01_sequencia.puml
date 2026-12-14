@@ -1,0 +1,79 @@
+@startuml CU01_sequencia
+skinparam shadowing false
+autoactivate on
+
+actor "pg:Persona gran" as pg
+boundary "iRegistre:InterfícieRegistre" as iR
+control "cRegistre:GestorRegistre" as cR
+entity "perfil:PerfilMèdic" as perfil
+entity "agenda:Agenda" as ag
+actor "pm:Personal mèdic" as pm
+
+pg -> iR : sol·licitarActivacio()
+  iR -> cR : iniciarRegistre(idUsuari)
+    create perfil
+    cR -> perfil : <<create>> PerfilMèdic(idUsuari)
+    return
+  return
+  iR -> pg : mostrarConsentiment()
+  return decisio
+return
+
+pg -> iR : donarConsentiment(decisio)
+  iR -> cR : registrarConsentiment(decisio)
+    cR -> perfil : setConsentiment(decisio)
+    return
+  return
+  break consentiment denegat
+    iR -> pg : informarSenseActivacio()
+    return
+  end
+return
+
+loop [fins que els camps obligatoris són correctes]
+  pg -> iR : omplirFormulari(dades, medicacio)
+    iR -> cR : desarFormulari(dades, medicacio)
+      cR -> perfil : validarCamps(dades, medicacio)
+      return campsFaltants
+    return campsFaltants
+    opt [campsFaltants no buit]
+      iR -> pg : indicarCampsFaltants(campsFaltants)
+      return
+    end
+  return
+end
+
+pg -> iR : consultarDates()
+  iR -> cR : obtenirDatesDisponibles()
+    cR -> ag : obtenirDates()
+    return dates
+  return dates
+return dates
+
+pg -> iR : triarData(data)
+  iR -> cR : confirmarCita(data, idUsuari)
+    cR -> ag : reservar(data, idUsuari)
+    return
+  return
+return confirmacio
+
+ref over pg, iR, pm : Fer la videoconferència amb el personal mèdic (CU02)
+
+pm -> iR : validarFormulari()
+  iR -> cR : validarPerfil(idUsuari)
+    cR -> perfil : marcarValidat()
+    return
+  return
+return
+
+ref over pm, iR, cR : Configurar les alertes de monitoratge (CU10)
+
+pm -> iR : validarResum()
+  iR -> cR : donarAltaPerfil(idUsuari)
+    cR -> perfil : activar()
+    return
+  return
+  iR -> pg : mostrarNotificacioAlta()
+  return
+return
+@enduml

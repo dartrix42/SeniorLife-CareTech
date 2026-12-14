@@ -1,0 +1,59 @@
+@startuml CU11_sequencia
+skinparam shadowing false
+autoactivate on
+
+actor "w:Dispositiu wearable" as w
+boundary "iDispositiu:InterfícieDispositiu" as iD
+control "cMonitoratge:GestorMonitoratge" as cM
+entity "mesura:Mesura" as m
+entity "llindar:Llindar" as l
+entity "alerta:Alerta" as a
+boundary "iAlertes:InterfícieAlertes" as iA
+actor "pm:Personal mèdic" as pm
+actor "f:Familiar" as f
+actor "se:Serveis d'emergència" as se
+
+w -> iD : enviarMesura(dispositiu, dataHora, valors)
+iD -> cM : registrarMesura(dispositiu, dataHora, valors)
+create m
+cM -> m : <<create>> Mesura(dispositiu, dataHora, valors)
+return
+cM -> l : surtDelLlindar(valors)
+return resultat
+
+opt la mesura surt del llindar
+  create a
+  cM -> a : <<create>> Alerta(mesura, llindar)
+  return
+  cM -> iA : avisarPersonalMedic(alerta)
+  iA -> pm : mostrarAvis(alerta)
+  return
+  return
+  cM -> iA : avisarFamiliars(alerta)
+  iA -> f : mostrarAvis(alerta)
+  return
+  return
+  opt alerta crítica
+    cM -> iA : avisarEmergencies(alerta)
+    iA -> se : avisar(alerta, codiHistoriaClinica)
+    return
+    return
+  end
+end
+return
+return
+
+pm -> iA : obrirAlerta(idAlerta)
+iA -> cM : consultarAlerta(idAlerta)
+cM -> a : obtenirDades()
+return dadesAlerta
+return dadesAlerta
+return dadesAlerta
+
+pm -> iA : registrarActuacio(idAlerta, actuacio)
+iA -> cM : tancarAlerta(idAlerta, actuacio)
+cM -> a : tancar(actuacio)
+return
+return
+return
+@enduml
