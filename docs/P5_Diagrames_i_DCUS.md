@@ -101,7 +101,7 @@
 **Escenari principal d'èxit**
 1. El wearable envia una mesura.
 2. El sistema detecta que surt del llindar configurat.
-3. El sistema activa les alertes configurades per a aquest llindar (amb una clau d'accés temporal de 24 h per al personal mèdic) i avisa el personal mèdic i els familiars.
+3. El sistema crea les alertes corresponents al llindar superat (l'alerta al personal mèdic inclou una clau d'accés temporal de 24 h) i avisa el personal mèdic i els familiars.
 4. El personal mèdic obre l'alerta.
 5. El sistema mostra la mesura i les dades autoritzades.
 6. El personal mèdic contacta amb la persona gran i valora la situació.

@@ -4,17 +4,14 @@
 
 ## Canvis en classes reutilitzades
 
-- `Usuari`: s'hi afegeix `codiHistoriaClinica`. L'alerta d'urgències l'obté de l'usuari monitoritzat, per evitar duplicar-lo.
-- `Persona` i `PersonalSanitari`: sense canvis.
+- `Usuari`: s'hi afegeix `codiHistoriaClinica`, que necessiten les alertes d'urgències.
+- `Persona` i `PersonalSanitari`: sense canvis. Es mostren sense detall.
 
-## Decisió de modelatge: alerta configurada i alerta activada
+## Decisió de modelatge
 
-L'enunciat parla d'alertes en dos sentits:
+Cada `Alerta` representa una ocurrència: es crea quan una `Mesura` supera un `Llindar`. Per això la clau d'accés temporal de 24 h és un atribut de cada `AlertaMedica`. Cada alerta té la seva pròpia clau i queda l'historial de qui ha pogut accedir a les dades de l'usuari i quan, d'acord amb el RGPD.
 
-- **Alerta configurada** (`Alerta` i subclasses): es defineix per a cada llindar i té el tipus, el nivell de risc i el telèfon de contacte.
-- **Activació d'una alerta** (`ActivacioAlerta`): es crea cada vegada que una mesura surt d'un llindar. Cada activació queda registrada amb la data i hora i la mesura que l'ha provocada.
-
-La clau d'accés temporal de 24 hores és pròpia de cada activació d'una alerta al personal mèdic (`ClauAccesTemporal`), no de la configuració. Així queda l'historial de qui ha pogut accedir a les dades de l'usuari i quan, d'acord amb el RGPD.
+L'usuari d'una alerta s'obté navegant pel model: `Alerta` → `Mesura` → `DispositiuIoT` → `Usuari`.
 
 ## Claus
 
@@ -22,29 +19,26 @@ La clau d'accés temporal de 24 hores és pròpia de cada activació d'una alert
 |---|---|
 | ConstantVital | nom |
 | DispositiuIoT | numSerie |
-| Monitoratge | (Usuari, ConstantVital) |
-| Mesura | (DispositiuIoT, Monitoratge, dataHora) |
+| Mesura | (DispositiuIoT, ConstantVital, dataHora) |
 | ValorMesura | (Mesura, nom) |
-| Llindar | (Monitoratge, nom) |
-| Alerta | (Llindar, telefonContacte) |
-| ActivacioAlerta | (Alerta, Mesura) |
-| ClauAccesTemporal | clau |
+| Llindar | (ConstantVital, nom) |
+| Alerta | (Mesura, Llindar, telefonContacte) |
+| AlertaMedica | clauAccesTemporal (clau alternativa) |
 
 ## Restriccions d'integritat textuals
 
 1. `Llindar.nivellMinim` ≤ `Llindar.nivellMaxim`.
 2. Tota `AlertaUrgencies` té `nivellRisc = Alt`.
-3. Els usuaris amb una `AlertaUrgencies` configurada han de tenir `codiHistoriaClinica`.
-4. `ClauAccesTemporal.fiValidesa` = `iniciValidesa` + 24 hores.
-5. Una `ClauAccesTemporal` només existeix per a activacions d'una `AlertaMedica`, i tota activació d'una `AlertaMedica` en té exactament una.
-6. La constant vital d'una mesura ha de ser una de les que pot monitoritzar el dispositiu que la pren.
-7. El dispositiu d'una mesura ha de pertànyer a l'usuari del monitoratge corresponent.
-8. Una `ActivacioAlerta` només existeix si la mesura és del mateix monitoratge que el llindar de l'alerta i algun valor de la mesura en surt dels límits.
-9. `ActivacioAlerta.dataHora` no pot ser anterior a `Mesura.dataHora`.
-10. Les unitats dels valors i del llindar comparats han de ser compatibles.
-11. El cuidador d'una `AlertaCuidador` ha de ser un `Familiar` o un `Amic`.
-12. La generalització d'`Alerta` és {disjoint, complete}.
+3. `AlertaMedica.fiValidesa` és derivat: `iniciValidesa` + 24 hores.
+4. `AlertaMedica.iniciValidesa` no pot ser anterior a la `dataHora` de la mesura que origina l'alerta.
+5. La constant vital d'una mesura ha de ser una de les que monitoritza el dispositiu que l'ha presa.
+6. El llindar d'una alerta ha de ser de la mateixa constant vital que la mesura que l'origina.
+7. Una alerta només existeix si algun valor de la mesura que l'origina queda fora de l'interval [`nivellMinim`, `nivellMaxim`] del llindar, amb unitats compatibles.
+8. Si es genera una `AlertaUrgencies`, l'usuari del dispositiu ha de tenir `codiHistoriaClinica`.
+9. El cuidador d'una `AlertaCuidador` ha de ser un `Familiar` o un `Amic`.
+10. La generalització d'`Alerta` és {disjoint, complete}.
 
 ## Supòsits
 
-- Els llindars es configuren per a cada usuari i constant vital, ja que els valors normals depenen del pacient.
+- Els llindars es defineixen per a cada constant vital, tal com indica l'enunciat, i són comuns a tots els usuaris.
+- Un dispositiu pot monitoritzar diverses constants. Cada `Mesura` correspon a una sola constant i pot tenir diversos valors (`ValorMesura`).

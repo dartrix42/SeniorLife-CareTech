@@ -27,6 +27,6 @@
 
 - `Usuari` (compte de SeniorLife) i `Persona` (contacte d'una xarxa) es modelen per separat, ja que l'enunciat els identifica de manera diferent.
 - Cada persona té un únic rol. El grau de parentiu s'interpreta respecte d'un sol usuari.
-- "Tipus de visita" i "presencial o virtual" es modelen com dos atributs diferents (`tipus` i `modalitat`), per cobrir les dues lectures de l'enunciat.
+- "Tipus de visita, si és presencial o virtual" s'interpreta com un sol atribut, `modalitat`, de tipus enumerat (`Presencial`, `Virtual`).
 - La prescripció es modela com una associació `prescriu` entre `Visita` i `Medicament`, ja que no té atributs propis.
 - Del medicament només es modela el nom.
