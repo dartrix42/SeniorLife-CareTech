@@ -31,3 +31,5 @@ Treballem en Sprints setmanals sota metodologia **Scrum** amb seguiment a travé
 - [P7. Diagrames de seqüència](./docs/P7_Diagrames_sequencia.md)
 - [P8. Diagrama de classes: xarxa social](./docs/P8_Diagrama_classes_social.md)
 - [P9. Diagrama de classes: salut](./docs/P9_Diagrama_classes_salut.md)
+- [P10. Wireframes (opcional)](./docs/P10_Wireframes.md)
+- [P11. Primera versió del codi (opcional)](./docs/P11_Implementacio.md)
